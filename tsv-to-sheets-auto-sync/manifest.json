@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "TSV to Sheets Auto Sync",
+  "version": "0.1.2",
+  "description": "Monitor one configured ChatGPT conversation and safely transfer completed TSV code blocks to Google Sheets.",
+  "minimum_chrome_version": "105",
+  "permissions": [
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://sheets.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TSV to Sheets Auto Sync"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "oauth2": {
+    "client_id": "1003969438675-9f0vpqm9set8cev0e6817kss9i07ur2s.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets"
+    ]
+  }
+}

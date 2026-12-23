@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TSV to Sheets Auto Sync</title>
+
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+  <main class="container">
+
+    <h1>TSV Auto Sync</h1>
+
+    <p class="subtitle">
+      Automatically transfer ChatGPT TSV blocks to Google Sheets.
+    </p>
+
+
+    <section class="section">
+
+      <h2>1. Google Account</h2>
+
+      <button
+        id="connectGoogle"
+        class="secondary-button"
+        type="button"
+      >
+        Sign in with Google
+      </button>
+
+    </section>
+
+
+    <section class="section">
+
+      <h2>2. Google Sheets Destination</h2>
+
+      <label for="spreadsheetUrl">
+        Spreadsheet URL
+      </label>
+
+      <input
+        id="spreadsheetUrl"
+        type="url"
+        placeholder="https://docs.google.com/spreadsheets/d/..."
+      >
+
+      <label for="startRow">
+        Starting Row
+      </label>
+
+      <input
+        id="startRow"
+        type="number"
+        min="1"
+        value="2"
+      >
+
+      <button
+        id="loadSheets"
+        class="secondary-button"
+        type="button"
+      >
+        Load Worksheet Tabs
+      </button>
+
+      <label for="sheetTitle">
+        Worksheet Tab
+      </label>
+
+      <select id="sheetTitle">
+        <option value="">
+          Select a worksheet
+        </option>
+      </select>
+
+    </section>
+
+
+    <section class="section">
+
+      <h2>3. ChatGPT Source</h2>
+
+      <label for="sourceUrl">
+        Conversation URL
+      </label>
+
+      <input
+        id="sourceUrl"
+        type="url"
+        placeholder="https://chatgpt.com/g/.../c/..."
+      >
+
+    </section>
+
+
+    <button
+      id="saveSettings"
+      class="primary-button"
+      type="button"
+    >
+      Save Settings
+    </button>
+
+
+    <div
+      id="status"
+      class="status"
+      role="status"
+      aria-live="polite"
+    >
+      Ready.
+    </div>
+
+  </main>
+
+  <script src="popup.js"></script>
+
+</body>
+</html>
